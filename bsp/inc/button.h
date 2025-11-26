@@ -9,6 +9,8 @@ extern "C" {
 
 
 
+#if defined(NO_USE_EXTI)
+	
 
 // 定义按键索引 (方便 main.c 使用)
 typedef enum
@@ -33,9 +35,24 @@ typedef enum
 
 
 
-void button_init(void);
-keyevent_e key_scan(keyindex_e *key_index);
 
+keyevent_e key_scan(keyindex_e *key_index);
+#else
+typedef enum
+{
+    KEY_NONE = 0,
+    KEY_PB5,
+    KEY_PB4,
+    KEY_PB3,
+    KEY_PA15
+} Key_Type;
+
+
+void Button_EXTI_IRQHandler(void);
+Key_Type Button_Scan(void);
+void Button_EXTI_Config(void);
+#endif
+void button_init(void);
 
 
 #if defined(__cplusplus)
@@ -44,3 +61,4 @@ keyevent_e key_scan(keyindex_e *key_index);
 #endif
 
 #endif
+
