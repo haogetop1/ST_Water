@@ -10,8 +10,7 @@
 #include "stm32f10x_it.h"
 
 #include "stm32f10x.h"
-#include "board.h"
-#include "bsp_uart.h"
+#include "uart.h"
 #include "stdio.h"
 #include "OLED.h"
 #include "beep.h"
@@ -22,6 +21,7 @@
 #include "stdarg.h"
 #include "systick.h"
 #include "DHT11.h"
+		
 
 
 void print_log(const char * sFormat,...);

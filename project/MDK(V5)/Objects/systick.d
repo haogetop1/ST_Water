@@ -31,12 +31,11 @@
 .\objects\systick.o: ..\..\libraries\STM32F10x_StdPeriph_Driver\inc\stm32f10x_wwdg.h
 .\objects\systick.o: ..\..\libraries\STM32F10x_StdPeriph_Driver\inc\misc.h
 .\objects\systick.o: ..\..\module\stm32f10x_it.h
-.\objects\systick.o: ..\..\board\board.h
-.\objects\systick.o: ..\..\bsp\uart\bsp_uart.h
+.\objects\systick.o: ..\..\bsp\inc\uart.h
+.\objects\systick.o: ..\..\app\inc\main.h
 .\objects\systick.o: G:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
 .\objects\systick.o: ..\..\app\inc\OLED.h
 .\objects\systick.o: ..\..\bsp\inc\beep.h
-.\objects\systick.o: ..\..\app\inc\main.h
 .\objects\systick.o: ..\..\bsp\inc\button.h
 .\objects\systick.o: ..\..\bsp\inc\LED.h
 .\objects\systick.o: ..\..\middle\inc\SEGGER_RTT.h

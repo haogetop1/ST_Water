@@ -1,10 +1,28 @@
 #include "systick.h"
-#include "main.h"
 
 uint32_t g_systick_ms;
 
+void delay_us(uint32_t us)
+{
 
+    SysTick->LOAD = (SystemCoreClock / 1000000) * us - 1; 
+    SysTick->VAL = 0;
+    SysTick->CTRL = SysTick_CTRL_CLKSOURCE_Msk | SysTick_CTRL_ENABLE_Msk;
 
+    // 等待 COUNTFLAG=1
+    while((SysTick->CTRL & SysTick_CTRL_COUNTFLAG_Msk) == 0);
+
+    SysTick->CTRL &= ~SysTick_CTRL_ENABLE_Msk; // 关闭
+
+}
+
+void delay_ms(uint32_t ms)
+{
+    while(ms--)
+    {
+        delay_us(1000);
+    }
+}
 
 void systick_init(void)
 {
@@ -32,9 +50,9 @@ void SysTick_Handler(void)
     }
 }
 
-uint32_t get_tick(void)
-{
-	// print_log("systick:%d\n",g_systick_ms);
-    // 返回系统运行的毫秒数
-    return g_systick_ms;
-}
+ uint32_t get_tick(void)
+ {
+ 	// print_log("systick:%d\n",g_systick_ms);
+     // 返回系统运行的毫秒数
+     return g_systick_ms;
+ }

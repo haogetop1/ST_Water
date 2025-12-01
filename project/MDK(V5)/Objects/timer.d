@@ -31,12 +31,11 @@
 .\objects\timer.o: ..\..\libraries\STM32F10x_StdPeriph_Driver\inc\stm32f10x_wwdg.h
 .\objects\timer.o: ..\..\libraries\STM32F10x_StdPeriph_Driver\inc\misc.h
 .\objects\timer.o: ..\..\module\stm32f10x_it.h
-.\objects\timer.o: ..\..\board\board.h
-.\objects\timer.o: ..\..\bsp\uart\bsp_uart.h
+.\objects\timer.o: ..\..\bsp\inc\uart.h
+.\objects\timer.o: ..\..\app\inc\main.h
 .\objects\timer.o: G:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
 .\objects\timer.o: ..\..\app\inc\OLED.h
 .\objects\timer.o: ..\..\bsp\inc\beep.h
-.\objects\timer.o: ..\..\app\inc\main.h
 .\objects\timer.o: ..\..\bsp\inc\button.h
 .\objects\timer.o: ..\..\bsp\inc\LED.h
 .\objects\timer.o: ..\..\middle\inc\SEGGER_RTT.h

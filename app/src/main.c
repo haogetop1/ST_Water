@@ -4,29 +4,19 @@
 
 
 
-
+void app_init(void);
 void print_log(const char * sFormat,...);
 
 int main(void)
 {
+	app_init();
 	//uint8_t humi_int, humi_dec, temp_int, temp_dec;
 	dht11_data_t dht11_data;
     dht11_status_t status;
 	
 	
 
-	SEGGER_RTT_Init();
-	OLED_Init();
-	
-	OLED_ShowString(1,1,"hi");
 
-	SystemCoreClockUpdate();
-	systick_init();
-	beep_init();
-	LED13_Init();
-	button_init();
-	Button_EXTI_Config();
-	dht11_init();
 	print_log("System Init OK!\n");
 
 	
@@ -154,6 +144,19 @@ int main(void)
 }
 
 
+void app_init(void)
+{
+	SEGGER_RTT_Init();
+	OLED_Init();
+	uart1_init(115200);
+	SystemCoreClockUpdate();
+	systick_init();
+	beep_init();
+	LED13_Init();
+	button_init();
+	Button_EXTI_Config();
+	dht11_init();
+}
 
 void print_log(const char * sFormat,...)
 {
@@ -162,3 +165,4 @@ void print_log(const char * sFormat,...)
 	SEGGER_RTT_vprintf(0,sFormat,&ParamList);
 	va_end(ParamList);
 }
+

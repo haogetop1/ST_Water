@@ -394,6 +394,16 @@
               <FileType>1</FileType>
               <FilePath>..\..\app\src\OLED.c</FilePath>
             </File>
+            <File>
+              <FileName>ESP01S.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\app\src\ESP01S.c</FilePath>
+            </File>
+            <File>
+              <FileName>DHT11.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\app\src\DHT11.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -435,19 +445,9 @@
               <FilePath>..\..\bsp\src\systick.c</FilePath>
             </File>
             <File>
-              <FileName>sensor.c</FileName>
+              <FileName>uart.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\bsp\src\sensor.c</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>Board</GroupName>
-          <Files>
-            <File>
-              <FileName>board.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\board\board.c</FilePath>
+              <FilePath>..\..\bsp\src\uart.c</FilePath>
             </File>
           </Files>
         </Group>

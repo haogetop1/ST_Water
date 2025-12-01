@@ -31,12 +31,11 @@
 .\objects\button.o: ..\..\libraries\STM32F10x_StdPeriph_Driver\inc\stm32f10x_wwdg.h
 .\objects\button.o: ..\..\libraries\STM32F10x_StdPeriph_Driver\inc\misc.h
 .\objects\button.o: ..\..\module\stm32f10x_it.h
-.\objects\button.o: ..\..\board\board.h
-.\objects\button.o: ..\..\bsp\uart\bsp_uart.h
+.\objects\button.o: ..\..\bsp\inc\uart.h
+.\objects\button.o: ..\..\app\inc\main.h
 .\objects\button.o: G:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
 .\objects\button.o: ..\..\app\inc\OLED.h
 .\objects\button.o: ..\..\bsp\inc\beep.h
-.\objects\button.o: ..\..\app\inc\main.h
 .\objects\button.o: ..\..\bsp\inc\button.h
 .\objects\button.o: ..\..\bsp\inc\LED.h
 .\objects\button.o: ..\..\middle\inc\SEGGER_RTT.h

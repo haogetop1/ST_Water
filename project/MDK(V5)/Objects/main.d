@@ -30,12 +30,11 @@
 .\objects\main.o: ..\..\libraries\STM32F10x_StdPeriph_Driver\inc\stm32f10x_wwdg.h
 .\objects\main.o: ..\..\libraries\STM32F10x_StdPeriph_Driver\inc\misc.h
 .\objects\main.o: ..\..\module\stm32f10x_it.h
-.\objects\main.o: ..\..\board\board.h
-.\objects\main.o: ..\..\bsp\uart\bsp_uart.h
+.\objects\main.o: ..\..\bsp\inc\uart.h
+.\objects\main.o: ..\..\app\inc\main.h
 .\objects\main.o: G:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
 .\objects\main.o: ..\..\app\inc\OLED.h
 .\objects\main.o: ..\..\bsp\inc\beep.h
-.\objects\main.o: ..\..\app\inc\main.h
 .\objects\main.o: ..\..\bsp\inc\button.h
 .\objects\main.o: ..\..\bsp\inc\LED.h
 .\objects\main.o: ..\..\middle\inc\SEGGER_RTT.h
