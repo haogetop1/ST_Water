@@ -44,3 +44,4 @@
 .\objects\beep.o: G:\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
 .\objects\beep.o: G:\Keil_v5\ARM\ARMCC\Bin\..\include\stdarg.h
 .\objects\beep.o: ..\..\bsp\inc\systick.h
+.\objects\beep.o: ..\..\app\inc\DHT11.h

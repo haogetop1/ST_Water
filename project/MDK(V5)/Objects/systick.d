@@ -44,3 +44,4 @@
 .\objects\systick.o: G:\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
 .\objects\systick.o: G:\Keil_v5\ARM\ARMCC\Bin\..\include\stdarg.h
 .\objects\systick.o: ..\..\bsp\inc\systick.h
+.\objects\systick.o: ..\..\app\inc\DHT11.h

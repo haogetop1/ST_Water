@@ -44,4 +44,5 @@
 .\objects\button.o: G:\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
 .\objects\button.o: G:\Keil_v5\ARM\ARMCC\Bin\..\include\stdarg.h
 .\objects\button.o: ..\..\bsp\inc\systick.h
+.\objects\button.o: ..\..\app\inc\DHT11.h
 .\objects\button.o: ..\..\bsp\inc\timer.h

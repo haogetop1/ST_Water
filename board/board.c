@@ -1,5 +1,7 @@
 #include "board.h"
 
+// #define USE_OLD_DLAY 1
+
 static uint32_t systick_us = 0;
 //static uint32_t systick_ms = 0;
 
@@ -12,6 +14,7 @@ void board_init(void)
 
 void delay_us(uint32_t us)
 {
+	#if defined(USE_OLD_DELAY)
 	uint32_t systickCount;	
 	uint32_t count = us * systick_us;
 	
@@ -34,6 +37,19 @@ void delay_us(uint32_t us)
 	SysTick->CTRL&=~SysTick_CTRL_ENABLE_Msk; //关闭计数器
 	SysTick->VAL =0X00;       //清空计数器		
 	
+	#else
+
+    SysTick->LOAD = (SystemCoreClock / 1000000) * us - 1; 
+    SysTick->VAL = 0;
+    SysTick->CTRL = SysTick_CTRL_CLKSOURCE_Msk | SysTick_CTRL_ENABLE_Msk;
+
+    // 等待 COUNTFLAG=1
+    while((SysTick->CTRL & SysTick_CTRL_COUNTFLAG_Msk) == 0);
+
+    SysTick->CTRL &= ~SysTick_CTRL_ENABLE_Msk; // 关闭
+
+
+	#endif
 }
 
 void delay_ms(uint32_t ms){ delay_us(ms * 1000); }

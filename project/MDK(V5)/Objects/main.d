@@ -43,3 +43,4 @@
 .\objects\main.o: G:\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
 .\objects\main.o: G:\Keil_v5\ARM\ARMCC\Bin\..\include\stdarg.h
 .\objects\main.o: ..\..\bsp\inc\systick.h
+.\objects\main.o: ..\..\app\inc\DHT11.h

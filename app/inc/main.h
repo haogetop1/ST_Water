@@ -21,6 +21,8 @@
 #include "SEGGER_RTT_Conf.h"
 #include "stdarg.h"
 #include "systick.h"
+#include "DHT11.h"
+
 
 void print_log(const char * sFormat,...);
 		

@@ -9,8 +9,9 @@ void print_log(const char * sFormat,...);
 
 int main(void)
 {
-	
-
+	//uint8_t humi_int, humi_dec, temp_int, temp_dec;
+	dht11_data_t dht11_data;
+    dht11_status_t status;
 	
 	
 
@@ -25,17 +26,31 @@ int main(void)
 	LED13_Init();
 	button_init();
 	Button_EXTI_Config();
+	dht11_init();
 	print_log("System Init OK!\n");
 
+	
 
 	// beep_set(beep_state_on);
 	while(1)
 	{
-		
-		
-		
+		// //测试延迟时间是否准确
+		// // 清除 PB1 的 MODE[1:0] + CNF[1:0]
+		// GPIOB->CRL &= ~(0x0F << (1 * 4));
 
-		
+		// // MODE = 01 (输出 10MHz)，CNF = 00 (通用推挽输出)
+		// GPIOB->CRL |=  ((0x1 << (1 * 4)));   // MODE = 01
+		// // CNF 默认 00，无需 OR
+
+		// GPIOB->BRR = GPIO_BRR_BR1;  // PB1 拉低
+		// // delay_ms(20);
+		// // delay_us(200);
+
+		// GPIOB->BSRR = GPIO_BSRR_BS1; // PB1 拉高
+		// // delay_ms(20);
+		// // delay_us(200);
+
+
 		#if defined(NO_USE_EXTI)
 		keyindex_e key_idx = KEY_NUM;
 		keyevent_e key_event = KEY_EVENT_NONE;
@@ -112,10 +127,32 @@ int main(void)
 		}
 		#endif
 			
-		
+		// #if 0
+		status = dht11_read(&dht11_data);
+        
+        if(status == DHT11_OK)
+        {
+            print_log("Humid: %d.%d %%\r\n", 
+                   dht11_data.humidity_int, 
+                   dht11_data.humidity_decimal);
+            print_log("Temperature: %d.%d C\r\n", 
+                   dht11_data.temperature_int, 
+                   dht11_data.temperature_decimal);
+        }
+        else if(status == DHT11_ERROR_TIMEOUT)
+        {
+            print_log("DHT11 read timeout!\r\n");
+        }
+        else if(status == DHT11_ERROR_CHECKSUM)
+        {
+            print_log("DHT11 charity error!\r\n");
+        }
+        
+        delay_ms(2000);  // DHT11采样周期不能小于2秒
 	}
-
+		
 }
+
 
 
 void print_log(const char * sFormat,...)

@@ -44,3 +44,4 @@
 .\objects\timer.o: G:\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
 .\objects\timer.o: G:\Keil_v5\ARM\ARMCC\Bin\..\include\stdarg.h
 .\objects\timer.o: ..\..\bsp\inc\systick.h
+.\objects\timer.o: ..\..\app\inc\DHT11.h

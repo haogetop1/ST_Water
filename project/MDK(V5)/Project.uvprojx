@@ -434,6 +434,11 @@
               <FileType>1</FileType>
               <FilePath>..\..\bsp\src\systick.c</FilePath>
             </File>
+            <File>
+              <FileName>sensor.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\bsp\src\sensor.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

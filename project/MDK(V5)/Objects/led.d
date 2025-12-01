@@ -44,3 +44,4 @@
 .\objects\led.o: G:\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
 .\objects\led.o: G:\Keil_v5\ARM\ARMCC\Bin\..\include\stdarg.h
 .\objects\led.o: ..\..\bsp\inc\systick.h
+.\objects\led.o: ..\..\app\inc\DHT11.h
