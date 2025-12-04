@@ -44,4 +44,3 @@
 .\objects\dht11.o: G:\Keil_v5\ARM\ARMCC\Bin\..\include\stdarg.h
 .\objects\dht11.o: ..\..\bsp\inc\systick.h
 .\objects\dht11.o: ..\..\app\inc\DHT11.h
-.\objects\dht11.o: ..\..\board\board.h

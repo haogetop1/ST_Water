@@ -1580,43 +1580,43 @@ Memory Map of the image
 
     Base Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x08000000   0x000000ec   Data   RO          450    RESET               startup_stm32f10x_md.o
-    0x080000ec   0x00000000   Code   RO         3918  * .ARM.Collect$$$$00000000  mc_w.l(entry.o)
-    0x080000ec   0x00000004   Code   RO         4196    .ARM.Collect$$$$00000001  mc_w.l(entry2.o)
-    0x080000f0   0x00000004   Code   RO         4199    .ARM.Collect$$$$00000004  mc_w.l(entry5.o)
-    0x080000f4   0x00000000   Code   RO         4201    .ARM.Collect$$$$00000008  mc_w.l(entry7b.o)
-    0x080000f4   0x00000000   Code   RO         4203    .ARM.Collect$$$$0000000A  mc_w.l(entry8b.o)
-    0x080000f4   0x00000008   Code   RO         4204    .ARM.Collect$$$$0000000B  mc_w.l(entry9a.o)
-    0x080000fc   0x00000000   Code   RO         4206    .ARM.Collect$$$$0000000D  mc_w.l(entry10a.o)
-    0x080000fc   0x00000000   Code   RO         4208    .ARM.Collect$$$$0000000F  mc_w.l(entry11a.o)
-    0x080000fc   0x00000004   Code   RO         4197    .ARM.Collect$$$$00002712  mc_w.l(entry2.o)
-    0x08000100   0x00000024   Code   RO          451    .text               startup_stm32f10x_md.o
-    0x08000124   0x00000024   Code   RO         3921    .text               mc_w.l(memcpya.o)
-    0x08000148   0x00000012   Code   RO         3931    .text               mc_w.l(strcpy.o)
+    0x08000000   0x000000ec   Data   RO          447    RESET               startup_stm32f10x_md.o
+    0x080000ec   0x00000000   Code   RO         3915  * .ARM.Collect$$$$00000000  mc_w.l(entry.o)
+    0x080000ec   0x00000004   Code   RO         4193    .ARM.Collect$$$$00000001  mc_w.l(entry2.o)
+    0x080000f0   0x00000004   Code   RO         4196    .ARM.Collect$$$$00000004  mc_w.l(entry5.o)
+    0x080000f4   0x00000000   Code   RO         4198    .ARM.Collect$$$$00000008  mc_w.l(entry7b.o)
+    0x080000f4   0x00000000   Code   RO         4200    .ARM.Collect$$$$0000000A  mc_w.l(entry8b.o)
+    0x080000f4   0x00000008   Code   RO         4201    .ARM.Collect$$$$0000000B  mc_w.l(entry9a.o)
+    0x080000fc   0x00000000   Code   RO         4203    .ARM.Collect$$$$0000000D  mc_w.l(entry10a.o)
+    0x080000fc   0x00000000   Code   RO         4205    .ARM.Collect$$$$0000000F  mc_w.l(entry11a.o)
+    0x080000fc   0x00000004   Code   RO         4194    .ARM.Collect$$$$00002712  mc_w.l(entry2.o)
+    0x08000100   0x00000024   Code   RO          448    .text               startup_stm32f10x_md.o
+    0x08000124   0x00000024   Code   RO         3918    .text               mc_w.l(memcpya.o)
+    0x08000148   0x00000012   Code   RO         3928    .text               mc_w.l(strcpy.o)
     0x0800015a   0x00000002   PAD
-    0x0800015c   0x00000024   Code   RO         4226    .text               mc_w.l(init.o)
-    0x08000180   0x0000009e   Code   RO          474    i.Button_EXTI_Config  button.o
+    0x0800015c   0x00000024   Code   RO         4223    .text               mc_w.l(init.o)
+    0x08000180   0x0000009e   Code   RO          471    i.Button_EXTI_Config  button.o
     0x0800021e   0x00000002   PAD
-    0x08000220   0x000000f8   Code   RO          475    i.Button_EXTI_IRQHandler  button.o
-    0x08000318   0x00000060   Code   RO          476    i.Button_Scan       button.o
-    0x08000378   0x00000008   Code   RO          477    i.EXTI15_10_IRQHandler  button.o
-    0x08000380   0x00000008   Code   RO          478    i.EXTI3_IRQHandler  button.o
-    0x08000388   0x00000008   Code   RO          479    i.EXTI4_IRQHandler  button.o
-    0x08000390   0x00000008   Code   RO          480    i.EXTI9_5_IRQHandler  button.o
-    0x08000398   0x0000000c   Code   RO         1469    i.EXTI_ClearITPendingBit  stm32f10x_exti.o
-    0x080003a4   0x00000028   Code   RO         1473    i.EXTI_GetITStatus  stm32f10x_exti.o
-    0x080003cc   0x00000094   Code   RO         1474    i.EXTI_Init         stm32f10x_exti.o
-    0x08000460   0x00000040   Code   RO         1819    i.GPIO_EXTILineConfig  stm32f10x_gpio.o
-    0x080004a0   0x00000116   Code   RO         1822    i.GPIO_Init         stm32f10x_gpio.o
+    0x08000220   0x000000f8   Code   RO          472    i.Button_EXTI_IRQHandler  button.o
+    0x08000318   0x00000060   Code   RO          473    i.Button_Scan       button.o
+    0x08000378   0x00000008   Code   RO          474    i.EXTI15_10_IRQHandler  button.o
+    0x08000380   0x00000008   Code   RO          475    i.EXTI3_IRQHandler  button.o
+    0x08000388   0x00000008   Code   RO          476    i.EXTI4_IRQHandler  button.o
+    0x08000390   0x00000008   Code   RO          477    i.EXTI9_5_IRQHandler  button.o
+    0x08000398   0x0000000c   Code   RO         1466    i.EXTI_ClearITPendingBit  stm32f10x_exti.o
+    0x080003a4   0x00000028   Code   RO         1470    i.EXTI_GetITStatus  stm32f10x_exti.o
+    0x080003cc   0x00000094   Code   RO         1471    i.EXTI_Init         stm32f10x_exti.o
+    0x08000460   0x00000040   Code   RO         1816    i.GPIO_EXTILineConfig  stm32f10x_gpio.o
+    0x080004a0   0x00000116   Code   RO         1819    i.GPIO_Init         stm32f10x_gpio.o
     0x080005b6   0x00000002   PAD
-    0x080005b8   0x00000090   Code   RO         1824    i.GPIO_PinRemapConfig  stm32f10x_gpio.o
-    0x08000648   0x00000012   Code   RO         1826    i.GPIO_ReadInputDataBit  stm32f10x_gpio.o
-    0x0800065a   0x00000004   Code   RO         1829    i.GPIO_ResetBits    stm32f10x_gpio.o
-    0x0800065e   0x00000004   Code   RO         1830    i.GPIO_SetBits      stm32f10x_gpio.o
-    0x08000662   0x00000010   Code   RO         1831    i.GPIO_StructInit   stm32f10x_gpio.o
-    0x08000672   0x0000000a   Code   RO         1833    i.GPIO_WriteBit     stm32f10x_gpio.o
-    0x0800067c   0x00000034   Code   RO          534    i.LED13_Init        led.o
-    0x080006b0   0x00000070   Code   RO          671    i.NVIC_Init         misc.o
+    0x080005b8   0x00000090   Code   RO         1821    i.GPIO_PinRemapConfig  stm32f10x_gpio.o
+    0x08000648   0x00000012   Code   RO         1823    i.GPIO_ReadInputDataBit  stm32f10x_gpio.o
+    0x0800065a   0x00000004   Code   RO         1826    i.GPIO_ResetBits    stm32f10x_gpio.o
+    0x0800065e   0x00000004   Code   RO         1827    i.GPIO_SetBits      stm32f10x_gpio.o
+    0x08000662   0x00000010   Code   RO         1828    i.GPIO_StructInit   stm32f10x_gpio.o
+    0x08000672   0x0000000a   Code   RO         1830    i.GPIO_WriteBit     stm32f10x_gpio.o
+    0x0800067c   0x00000034   Code   RO          531    i.LED13_Init        led.o
+    0x080006b0   0x00000070   Code   RO          668    i.NVIC_Init         misc.o
     0x08000720   0x0000002a   Code   RO          193    i.OLED_Clear        oled.o
     0x0800074a   0x00000002   PAD
     0x0800074c   0x0000004c   Code   RO          194    i.OLED_I2C_Init     oled.o
@@ -1629,50 +1629,50 @@ Memory Map of the image
     0x08000984   0x00000028   Code   RO          206    i.OLED_ShowString   oled.o
     0x080009ac   0x00000020   Code   RO          207    i.OLED_WriteCommand  oled.o
     0x080009cc   0x00000020   Code   RO          208    i.OLED_WriteData    oled.o
-    0x080009ec   0x00000020   Code   RO         2239    i.RCC_APB1PeriphResetCmd  stm32f10x_rcc.o
-    0x08000a0c   0x00000020   Code   RO         2240    i.RCC_APB2PeriphClockCmd  stm32f10x_rcc.o
-    0x08000a2c   0x00000020   Code   RO         2241    i.RCC_APB2PeriphResetCmd  stm32f10x_rcc.o
-    0x08000a4c   0x000000d4   Code   RO         2248    i.RCC_GetClocksFreq  stm32f10x_rcc.o
-    0x08000b20   0x00000008   Code   RO         3658    i.SEGGER_RTT_Init   segger_rtt.o
-    0x08000b28   0x00000048   Code   RO         3673    i.SEGGER_RTT_Write  segger_rtt.o
-    0x08000b70   0x00000084   Code   RO         3676    i.SEGGER_RTT_WriteNoLock  segger_rtt.o
-    0x08000bf4   0x0000020a   Code   RO         3885    i.SEGGER_RTT_vprintf  segger_rtt_printf.o
+    0x080009ec   0x00000020   Code   RO         2236    i.RCC_APB1PeriphResetCmd  stm32f10x_rcc.o
+    0x08000a0c   0x00000020   Code   RO         2237    i.RCC_APB2PeriphClockCmd  stm32f10x_rcc.o
+    0x08000a2c   0x00000020   Code   RO         2238    i.RCC_APB2PeriphResetCmd  stm32f10x_rcc.o
+    0x08000a4c   0x000000d4   Code   RO         2245    i.RCC_GetClocksFreq  stm32f10x_rcc.o
+    0x08000b20   0x00000008   Code   RO         3655    i.SEGGER_RTT_Init   segger_rtt.o
+    0x08000b28   0x00000048   Code   RO         3670    i.SEGGER_RTT_Write  segger_rtt.o
+    0x08000b70   0x00000084   Code   RO         3673    i.SEGGER_RTT_WriteNoLock  segger_rtt.o
+    0x08000bf4   0x0000020a   Code   RO         3882    i.SEGGER_RTT_vprintf  segger_rtt_printf.o
     0x08000dfe   0x00000008   Code   RO            1    i.SetSysClock       system_stm32f10x.o
     0x08000e06   0x00000002   PAD
     0x08000e08   0x000000e0   Code   RO            2    i.SetSysClockTo72   system_stm32f10x.o
-    0x08000ee8   0x0000003c   Code   RO          582    i.SysTick_Handler   systick.o
+    0x08000ee8   0x0000003c   Code   RO          579    i.SysTick_Handler   systick.o
     0x08000f24   0x000000a4   Code   RO            3    i.SystemCoreClockUpdate  system_stm32f10x.o
     0x08000fc8   0x00000060   Code   RO            4    i.SystemInit        system_stm32f10x.o
-    0x08001028   0x00000028   Code   RO          558    i.TIM2_IRQHandler   timer.o
-    0x08001050   0x00000006   Code   RO         2867    i.TIM_ClearITPendingBit  stm32f10x_tim.o
-    0x08001056   0x00000022   Code   RO         2893    i.TIM_GetITStatus   stm32f10x_tim.o
-    0x08001078   0x00000074   Code   RO          628    i.USART1_IRQHandler  uart.o
-    0x080010ec   0x00000012   Code   RO         3404    i.USART_ClearFlag   stm32f10x_usart.o
-    0x080010fe   0x0000001e   Code   RO         3405    i.USART_ClearITPendingBit  stm32f10x_usart.o
-    0x0800111c   0x00000018   Code   RO         3408    i.USART_Cmd         stm32f10x_usart.o
-    0x08001134   0x0000009c   Code   RO         3410    i.USART_DeInit      stm32f10x_usart.o
-    0x080011d0   0x00000054   Code   RO         3412    i.USART_GetITStatus  stm32f10x_usart.o
-    0x08001224   0x0000004a   Code   RO         3414    i.USART_ITConfig    stm32f10x_usart.o
+    0x08001028   0x00000028   Code   RO          555    i.TIM2_IRQHandler   timer.o
+    0x08001050   0x00000006   Code   RO         2864    i.TIM_ClearITPendingBit  stm32f10x_tim.o
+    0x08001056   0x00000022   Code   RO         2890    i.TIM_GetITStatus   stm32f10x_tim.o
+    0x08001078   0x00000074   Code   RO          625    i.USART1_IRQHandler  uart.o
+    0x080010ec   0x00000012   Code   RO         3401    i.USART_ClearFlag   stm32f10x_usart.o
+    0x080010fe   0x0000001e   Code   RO         3402    i.USART_ClearITPendingBit  stm32f10x_usart.o
+    0x0800111c   0x00000018   Code   RO         3405    i.USART_Cmd         stm32f10x_usart.o
+    0x08001134   0x0000009c   Code   RO         3407    i.USART_DeInit      stm32f10x_usart.o
+    0x080011d0   0x00000054   Code   RO         3409    i.USART_GetITStatus  stm32f10x_usart.o
+    0x08001224   0x0000004a   Code   RO         3411    i.USART_ITConfig    stm32f10x_usart.o
     0x0800126e   0x00000002   PAD
-    0x08001270   0x000000d8   Code   RO         3415    i.USART_Init        stm32f10x_usart.o
-    0x08001348   0x0000000a   Code   RO         3422    i.USART_ReceiveData  stm32f10x_usart.o
-    0x08001352   0x00000018   Code   RO         3431    i.USART_StructInit  stm32f10x_usart.o
+    0x08001270   0x000000d8   Code   RO         3412    i.USART_Init        stm32f10x_usart.o
+    0x08001348   0x0000000a   Code   RO         3419    i.USART_ReceiveData  stm32f10x_usart.o
+    0x08001352   0x00000018   Code   RO         3428    i.USART_StructInit  stm32f10x_usart.o
     0x0800136a   0x00000002   PAD
-    0x0800136c   0x00000070   Code   RO         3680    i._DoInit           segger_rtt.o
-    0x080013dc   0x0000001c   Code   RO         3681    i._GetAvailWriteSpace  segger_rtt.o
-    0x080013f8   0x000000ec   Code   RO         3886    i._PrintInt         segger_rtt_printf.o
-    0x080014e4   0x000000ec   Code   RO         3887    i._PrintUnsigned    segger_rtt_printf.o
-    0x080015d0   0x00000044   Code   RO         3888    i._StoreChar        segger_rtt_printf.o
-    0x08001614   0x00000072   Code   RO         3683    i._WriteBlocking    segger_rtt.o
-    0x08001686   0x0000004c   Code   RO         3684    i._WriteNoCheck     segger_rtt.o
-    0x080016d2   0x0000000e   Code   RO         4238    i.__scatterload_copy  mc_w.l(handlers.o)
-    0x080016e0   0x00000002   Code   RO         4239    i.__scatterload_null  mc_w.l(handlers.o)
-    0x080016e2   0x0000000e   Code   RO         4240    i.__scatterload_zeroinit  mc_w.l(handlers.o)
+    0x0800136c   0x00000070   Code   RO         3677    i._DoInit           segger_rtt.o
+    0x080013dc   0x0000001c   Code   RO         3678    i._GetAvailWriteSpace  segger_rtt.o
+    0x080013f8   0x000000ec   Code   RO         3883    i._PrintInt         segger_rtt_printf.o
+    0x080014e4   0x000000ec   Code   RO         3884    i._PrintUnsigned    segger_rtt_printf.o
+    0x080015d0   0x00000044   Code   RO         3885    i._StoreChar        segger_rtt_printf.o
+    0x08001614   0x00000072   Code   RO         3680    i._WriteBlocking    segger_rtt.o
+    0x08001686   0x0000004c   Code   RO         3681    i._WriteNoCheck     segger_rtt.o
+    0x080016d2   0x0000000e   Code   RO         4235    i.__scatterload_copy  mc_w.l(handlers.o)
+    0x080016e0   0x00000002   Code   RO         4236    i.__scatterload_null  mc_w.l(handlers.o)
+    0x080016e2   0x0000000e   Code   RO         4237    i.__scatterload_zeroinit  mc_w.l(handlers.o)
     0x080016f0   0x00000030   Code   RO          119    i.app_init          main.o
-    0x08001720   0x00000038   Code   RO          456    i.beep_init         beep.o
-    0x08001758   0x00000068   Code   RO          481    i.button_init       button.o
-    0x080017c0   0x00000018   Code   RO          583    i.delay_ms          systick.o
-    0x080017d8   0x00000048   Code   RO          584    i.delay_us          systick.o
+    0x08001720   0x00000038   Code   RO          453    i.beep_init         beep.o
+    0x08001758   0x00000068   Code   RO          478    i.button_init       button.o
+    0x080017c0   0x00000018   Code   RO          580    i.delay_ms          systick.o
+    0x080017d8   0x00000048   Code   RO          581    i.delay_us          systick.o
     0x08001820   0x00000014   Code   RO          402    i.dht11_init        dht11.o
     0x08001834   0x0000001c   Code   RO          403    i.dht11_pin_input   dht11.o
     0x08001850   0x00000024   Code   RO          404    i.dht11_pin_output  dht11.o
@@ -1680,14 +1680,14 @@ Memory Map of the image
     0x08001978   0x00000010   Code   RO          406    i.dht11_set_high    dht11.o
     0x08001988   0x00000010   Code   RO          407    i.dht11_set_low     dht11.o
     0x08001998   0x00000030   Code   RO          408    i.dht11_wait_level  dht11.o
-    0x080019c8   0x0000000c   Code   RO          585    i.get_tick          systick.o
+    0x080019c8   0x0000000c   Code   RO          582    i.get_tick          systick.o
     0x080019d4   0x00000190   Code   RO          120    i.main              main.o
     0x08001b64   0x0000001c   Code   RO          121    i.print_log         main.o
-    0x08001b80   0x00000068   Code   RO          586    i.systick_init      systick.o
-    0x08001be8   0x000000dc   Code   RO          631    i.uart1_init        uart.o
+    0x08001b80   0x00000068   Code   RO          583    i.systick_init      systick.o
+    0x08001be8   0x000000dc   Code   RO          628    i.uart1_init        uart.o
     0x08001cc4   0x000005f0   Data   RO          209    .constdata          oled.o
-    0x080022b4   0x00000010   Data   RO         3889    .constdata          segger_rtt_printf.o
-    0x080022c4   0x00000020   Data   RO         4236    Region$$Table       anon$$obj.o
+    0x080022b4   0x00000010   Data   RO         3886    .constdata          segger_rtt_printf.o
+    0x080022c4   0x00000020   Data   RO         4233    Region$$Table       anon$$obj.o
 
 
     Execution Region RW_IRAM1 (Base: 0x20000000, Size: 0x00000cf8, Max: 0x00005000, ABSOLUTE)
@@ -1695,16 +1695,16 @@ Memory Map of the image
     Base Addr    Size         Type   Attr      Idx    E Section Name        Object
 
     0x20000000   0x00000014   Data   RW            5    .data               system_stm32f10x.o
-    0x20000014   0x00000008   Data   RW          482    .data               button.o
-    0x2000001c   0x00000002   Data   RW          560    .data               timer.o
+    0x20000014   0x00000008   Data   RW          479    .data               button.o
+    0x2000001c   0x00000002   Data   RW          557    .data               timer.o
     0x2000001e   0x00000002   PAD
-    0x20000020   0x00000008   Data   RW          587    .data               systick.o
-    0x20000028   0x00000003   Data   RW          634    .data               uart.o
-    0x2000002b   0x00000014   Data   RW         2268    .data               stm32f10x_rcc.o
+    0x20000020   0x00000008   Data   RW          584    .data               systick.o
+    0x20000028   0x00000003   Data   RW          631    .data               uart.o
+    0x2000002b   0x00000014   Data   RW         2265    .data               stm32f10x_rcc.o
     0x2000003f   0x00000001   PAD
-    0x20000040   0x00000400   Zero   RW          633    .bss                uart.o
-    0x20000440   0x000004b8   Zero   RW         3685    .bss                segger_rtt.o
-    0x200008f8   0x00000400   Zero   RW          448    STACK               startup_stm32f10x_md.o
+    0x20000040   0x00000400   Zero   RW          630    .bss                uart.o
+    0x20000440   0x000004b8   Zero   RW         3682    .bss                segger_rtt.o
+    0x200008f8   0x00000400   Zero   RW          445    STACK               startup_stm32f10x_md.o
 
 
 ==============================================================================
@@ -1716,7 +1716,7 @@ Image component sizes
 
         56          6          0          0          0        460   beep.o
        638        188          0          8          0       4468   button.o
-       424         26          0          0          0       3806   dht11.o
+       424         26          0          0          0       3778   dht11.o
         52          4          0          0          0        461   led.o
        476        212          0          0          0       3190   main.o
        112         12          0          0          0       1092   misc.o
@@ -1735,7 +1735,7 @@ Image component sizes
        336         26          0          3       1024       1836   uart.o
 
     ----------------------------------------------------------------------
-      6986        752       1804         64       3256     336274   Object Totals
+      6986        752       1804         64       3256     336246   Object Totals
          0          0         32          0          0          0   (incl. Generated)
         12          0          0          3          0          0   (incl. Padding)
 
@@ -1776,8 +1776,8 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-      7128        768       1804         64       3256     332574   Grand Totals
-      7128        768       1804         64       3256     332574   ELF Image Totals
+      7128        768       1804         64       3256     332546   Grand Totals
+      7128        768       1804         64       3256     332546   ELF Image Totals
       7128        768       1804         64          0          0   ROM Totals
 
 ==============================================================================

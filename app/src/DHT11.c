@@ -1,5 +1,5 @@
 #include "DHT11.h"
-#include "board.h"
+
 
 // 设置DHT11引脚为输出模式
 static void dht11_pin_output(void)
