@@ -589,6 +589,11 @@
               <FileType>1</FileType>
               <FilePath>..\..\middle\src\SEGGER_RTT_printf.c</FilePath>
             </File>
+            <File>
+              <FileName>hmacsha1.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\middle\src\hmacsha1.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

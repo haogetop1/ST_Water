@@ -9,7 +9,7 @@ extern "C" {
 
 
 
-#if defined(NO_USE_EXTI)
+
 	
 
 // 定义按键索引 (方便 main.c 使用)
@@ -30,14 +30,12 @@ typedef enum
     KEY_EVENT_LONG_PRESS,  // 长按事件 (可选)
 } keyevent_e;
 
-// // 前置声明不完整类型
-// typedef struct key_t key_t;
+
 
 
 
 
 keyevent_e key_scan(keyindex_e *key_index);
-#else
 typedef enum
 {
     KEY_NONE = 0,
@@ -51,7 +49,7 @@ typedef enum
 void Button_EXTI_IRQHandler(void);
 Key_Type Button_Scan(void);
 void Button_EXTI_Config(void);
-#endif
+
 void button_init(void);
 
 

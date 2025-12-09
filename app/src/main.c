@@ -1,126 +1,142 @@
-#include "main.h"	
+/**
+ * @file    main.c
+ * @brief   自动浇水灌溉装置主程序
+ * @details 基于STM32F103C8T6标准库的自动浇水灌溉系统
+ * 
+ * 功能说明:
+ * 1. 显示当前温湿度值和设定阈值
+ * 2. 按键调整温湿度报警阈值上下限
+ * 3. 温度高于上限或湿度低于下限时，触发水泵和蜂鸣器
+ * 4. 湿度高于上限后自动关闭水泵和蜂鸣器
+ * 5. 定时功能，到达设定时间触发浇水
+ * 6. WiFi远程调整阈值和定时参数
+ * 
+ * 硬件配置:
+ * - DHT11: PB1
+ * - OLED: PB6(SCL), PB7(SDA)
+ * - 按键: PB5(K1), PB4(K2), PB3(K3), PA15(K4)
+ * - 电机: PB8 (高电平有效)
+ * - 蜂鸣器: PB9 (高电平有效)
+ * - ESP01S: PA2(TX), PA3(RX)
+ */
 
+#include "main.h"
+#include "app_config.h"
+#include "sensor_manager.h"
+#include "alarm_ctrl.h"
+#include "watering_timer.h"
+#include "key_handler.h"
+#include "display.h"
+#include "wifi_cmd.h"
+#include "motor.h"
 
-
-
-
+/* 函数声明 */
 void app_init(void);
-void print_log(const char * sFormat,...);
+void print_log(const char *sFormat, ...);
+static void wifi_init_ap_mode(void);
 
+/**
+ * @brief  主函数
+ */
 int main(void)
 {
-	app_init();
-	//uint8_t humi_int, humi_dec, temp_int, temp_dec;
-	dht11_data_t dht11_data;
-    dht11_status_t status;
-	
-	
-
-
-	print_log("System Init OK!\n");
-
-	
-
-	// beep_set(beep_state_on);
-	while(1)
-	{
-		// //测试延迟时间是否准确
-		// // 清除 PB1 的 MODE[1:0] + CNF[1:0]
-		// GPIOB->CRL &= ~(0x0F << (1 * 4));
-
-		// // MODE = 01 (输出 10MHz)，CNF = 00 (通用推挽输出)
-		// GPIOB->CRL |=  ((0x1 << (1 * 4)));   // MODE = 01
-		// // CNF 默认 00，无需 OR
-
-		// GPIOB->BRR = GPIO_BRR_BR1;  // PB1 拉低
-		// // delay_ms(20);
-		// // delay_us(200);
-
-		// GPIOB->BSRR = GPIO_BSRR_BS1; // PB1 拉高
-		// // delay_ms(20);
-		// // delay_us(200);
-
-
-		
-		Key_Type key = Button_Scan();
-
-		switch (key)
-		{
-			case KEY_PB3:
-				print_log("KEY_PB3 Pressed\n");
-				OLED_ShowString(3,1,"PB3");
-				break;
-
-			case KEY_PB4:
-				print_log("KEY_PB4 Pressed\n");
-				OLED_ShowString(2,1,"PB4");
-				break;
-
-			case KEY_PB5:
-				print_log("KEY_PB5 Pressed\n");
-				OLED_ShowString(1,1,"PB5");
-				break;
-
-			case KEY_PA15:
-				print_log("KEY_PA15 Pressed\n");
-				OLED_ShowString(4,1,"PA15");
-				break;
-
-			default:
-				break;
-
-
-
-		}
-	
-			
-		// #if 0
-		status = dht11_read(&dht11_data);
+    /* 系统初始化 */
+    app_init();
+    
+    print_log("=== Auto Watering System ===\n");
+    print_log("System Init OK!\n");
+    
+    /* 主循环 - 无阻塞式轮询 */
+    while (1)
+    {
+        /* 传感器数据采集（2秒周期） */
+        sensor_poll();
         
-        if(status == DHT11_OK)
-        {
-            print_log("Humid: %d.%d %%\r\n", 
-                   dht11_data.humidity_int, 
-                   dht11_data.humidity_decimal);
-            print_log("Temperature: %d.%d C\r\n", 
-                   dht11_data.temperature_int, 
-                   dht11_data.temperature_decimal);
-        }
-        else if(status == DHT11_ERROR_TIMEOUT)
-        {
-            print_log("DHT11 read timeout!\r\n");
-        }
-        else if(status == DHT11_ERROR_CHECKSUM)
-        {
-            print_log("DHT11 charity error!\r\n");
-        }
+        /* 按键处理 */
+        key_handler_poll();
         
-        delay_ms(2000);  // DHT11采样周期不能小于2秒
-	}
-		
+        /* 报警控制（温湿度检测） */
+        alarm_poll();
+        
+        /* 定时浇水处理 */
+        watering_timer_poll();
+        
+        /* WiFi命令处理 */
+        wifi_cmd_poll();
+        
+        /* 显示刷新（200ms周期） */
+        display_poll();
+    }
 }
 
+/**
+ * @brief  WiFi AP模式初始化
+ * @note   配置ESP01S为AP模式，开启TCP服务器
+ */
+static void wifi_init_ap_mode(void)
+{
+    uint8_t retry = 3;
+    
+    print_log("WiFi AP Mode Init...\n");
+    
+    while (retry--)
+    {
+        if (wifi_cmd_start_server())
+        {
+            print_log("WiFi AP Mode OK!\n");
+            print_log("SSID: %s\n", ESP_AP_SSID);
+            print_log("PASS: %s\n", ESP_AP_PASSWORD);
+            print_log("Server Port: %d\n", ESP_AP_PORT);
+            return;
+        }
+        delay_ms(1000);
+    }
+    
+    print_log("WiFi AP Mode Init Failed!\n");
+}
 
+/**
+ * @brief  应用初始化
+ * @note   初始化所有模块
+ */
 void app_init(void)
 {
-	SEGGER_RTT_Init();
-	dwt_init();
-	OLED_Init();
-	uart1_init(115200);
-	SystemCoreClockUpdate();
-	systick_init();
-	beep_init();
-	LED13_Init();
-	button_init();
-	Button_EXTI_Config();
-	dht11_init();
+    /* BSP层初始化 */
+    systick_init();             /* 系统滴答定时器 */
+    SystemCoreClockUpdate();    /* 更新系统时钟 */
+    SEGGER_RTT_Init();          /* RTT调试 */
+    dwt_init();                 /* DWT延时 */
+    
+    /* 外设初始化 */
+    OLED_Init();                /* OLED显示屏 */
+    uart1_init(115200);         /* 调试串口 */
+    beep_init();                /* 蜂鸣器 */
+    LED13_Init();               /* LED指示灯 */
+    button_init();              /* 按键GPIO */
+    Button_EXTI_Config();       /* 按键外部中断 */
+    
+    /* 应用层模块初始化 */
+    config_init();              /* 系统配置 */
+    sensor_init();              /* 传感器管理 */
+    alarm_init();               /* 报警控制（包含电机初始化） */
+    watering_timer_init();      /* 定时浇水 */
+    key_handler_init();         /* 按键处理 */
+    display_init();             /* 显示模块 */
+    
+    /* WiFi模块初始化 */
+    wifi_cmd_init();            /* WiFi命令处理 */
+    wifi_init_ap_mode();        /* 配置AP模式 */
 }
 
-void print_log(const char * sFormat,...)
+/**
+ * @brief  日志打印函数
+ * @param  sFormat: 格式化字符串
+ * @note   使用SEGGER RTT输出
+ */
+void print_log(const char *sFormat, ...)
 {
-	va_list ParamList;
-	va_start(ParamList,sFormat);
-	SEGGER_RTT_vprintf(0,sFormat,&ParamList);
-	va_end(ParamList);
+    va_list ParamList;
+    va_start(ParamList, sFormat);
+    SEGGER_RTT_vprintf(0, sFormat, &ParamList);
+    va_end(ParamList);
 }
-
