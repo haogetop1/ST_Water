@@ -46,10 +46,10 @@
 .\objects\main.o: ..\..\bsp\inc\button.h
 .\objects\main.o: ..\..\bsp\inc\LED.h
 .\objects\main.o: ..\..\app\inc\DHT11.h
-.\objects\main.o: ..\..\app\inc\app_config.h
-.\objects\main.o: ..\..\app\inc\sensor_manager.h
 .\objects\main.o: ..\..\app\inc\alarm_ctrl.h
-.\objects\main.o: ..\..\app\inc\watering_timer.h
+.\objects\main.o: ..\..\app\inc\app_config.h
 .\objects\main.o: ..\..\app\inc\key_handler.h
-.\objects\main.o: ..\..\app\inc\wifi_cmd.h
 .\objects\main.o: ..\..\bsp\inc\motor.h
+.\objects\main.o: ..\..\app\inc\sensor_manager.h
+.\objects\main.o: ..\..\app\inc\watering_timer.h
+.\objects\main.o: ..\..\app\inc\wifi_cmd.h

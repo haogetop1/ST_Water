@@ -29,11 +29,12 @@
 .\objects\wifi_cmd.o: ..\..\libraries\STM32F10x_StdPeriph_Driver\inc\stm32f10x_usart.h
 .\objects\wifi_cmd.o: ..\..\libraries\STM32F10x_StdPeriph_Driver\inc\stm32f10x_wwdg.h
 .\objects\wifi_cmd.o: ..\..\libraries\STM32F10x_StdPeriph_Driver\inc\misc.h
-.\objects\wifi_cmd.o: ..\..\app\inc\esp01s.h
-.\objects\wifi_cmd.o: ..\..\app\inc\app_config.h
-.\objects\wifi_cmd.o: ..\..\app\inc\sensor_manager.h
 .\objects\wifi_cmd.o: ..\..\app\inc\alarm_ctrl.h
+.\objects\wifi_cmd.o: ..\..\app\inc\app_config.h
+.\objects\wifi_cmd.o: ..\..\app\inc\esp01s.h
+.\objects\wifi_cmd.o: ..\..\app\inc\key_handler.h
+.\objects\wifi_cmd.o: ..\..\app\inc\sensor_manager.h
 .\objects\wifi_cmd.o: ..\..\app\inc\watering_timer.h
-.\objects\wifi_cmd.o: G:\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
-.\objects\wifi_cmd.o: G:\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
 .\objects\wifi_cmd.o: G:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
+.\objects\wifi_cmd.o: G:\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
+.\objects\wifi_cmd.o: G:\Keil_v5\ARM\ARMCC\Bin\..\include\string.h

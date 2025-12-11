@@ -1,5 +1,6 @@
 .\objects\key_handler.o: ..\..\app\src\key_handler.c
 .\objects\key_handler.o: ..\..\app\inc\key_handler.h
+.\objects\key_handler.o: ..\..\app\inc\app_config.h
 .\objects\key_handler.o: ..\..\libraries\CMSIS\CM3\DeviceSupport\ST\STM32F10x\stm32f10x.h
 .\objects\key_handler.o: ..\..\libraries\CMSIS\CM3\CoreSupport\core_cm3.h
 .\objects\key_handler.o: G:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
@@ -29,7 +30,7 @@
 .\objects\key_handler.o: ..\..\libraries\STM32F10x_StdPeriph_Driver\inc\stm32f10x_usart.h
 .\objects\key_handler.o: ..\..\libraries\STM32F10x_StdPeriph_Driver\inc\stm32f10x_wwdg.h
 .\objects\key_handler.o: ..\..\libraries\STM32F10x_StdPeriph_Driver\inc\misc.h
-.\objects\key_handler.o: ..\..\app\inc\app_config.h
+.\objects\key_handler.o: ..\..\app\inc\alarm_ctrl.h
 .\objects\key_handler.o: ..\..\bsp\inc\button.h
 .\objects\key_handler.o: ..\..\app\inc\main.h
 .\objects\key_handler.o: ..\..\module\stm32f10x_it.h
@@ -49,5 +50,4 @@
 .\objects\key_handler.o: ..\..\bsp\inc\button.h
 .\objects\key_handler.o: ..\..\bsp\inc\LED.h
 .\objects\key_handler.o: ..\..\app\inc\DHT11.h
-.\objects\key_handler.o: ..\..\app\inc\alarm_ctrl.h
 .\objects\key_handler.o: ..\..\app\inc\watering_timer.h

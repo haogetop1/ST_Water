@@ -11,8 +11,8 @@
 extern "C" {
 #endif
 
-#include "stm32f10x.h"
 #include "app_config.h"
+#include "stm32f10x.h"
 
 /**
  * @brief  按键处理模块初始化
@@ -36,6 +36,26 @@ adjust_item_t key_handler_get_adjust_item(void);
  * @return 1=调节模式, 0=正常显示
  */
 uint8_t key_handler_is_adjusting(void);
+
+/**
+ * @brief  WiFi选择调节项目（模拟KEY1/PB5）
+ */
+void key_handler_wifi_select(void);
+
+/**
+ * @brief  WiFi增加当前调节项的值（模拟KEY2/PB4）
+ */
+void key_handler_wifi_add(void);
+
+/**
+ * @brief  WiFi减少当前调节项的值（模拟KEY3/PB3）
+ */
+void key_handler_wifi_sub(void);
+
+/**
+ * @brief  WiFi切换模式/确认退出（模拟KEY4/PA15）
+ */
+void key_handler_wifi_mode(void);
 
 #if defined(__cplusplus)
 }

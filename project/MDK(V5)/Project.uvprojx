@@ -404,6 +404,41 @@
               <FileType>1</FileType>
               <FilePath>..\..\app\src\DHT11.c</FilePath>
             </File>
+            <File>
+              <FileName>alarm_ctrl.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\app\src\alarm_ctrl.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_config.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\app\src\app_config.c</FilePath>
+            </File>
+            <File>
+              <FileName>display.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\app\src\display.c</FilePath>
+            </File>
+            <File>
+              <FileName>key_handler.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\app\src\key_handler.c</FilePath>
+            </File>
+            <File>
+              <FileName>sensor_manager.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\app\src\sensor_manager.c</FilePath>
+            </File>
+            <File>
+              <FileName>watering_timer.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\app\src\watering_timer.c</FilePath>
+            </File>
+            <File>
+              <FileName>wifi_cmd.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\app\src\wifi_cmd.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -448,6 +483,11 @@
               <FileName>uart.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\..\bsp\src\uart.c</FilePath>
+            </File>
+            <File>
+              <FileName>motor.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\bsp\src\motor.c</FilePath>
             </File>
           </Files>
         </Group>

@@ -12,30 +12,9 @@ extern "C" {
 
 	
 
-// 定义按键索引 (方便 main.c 使用)
-typedef enum
-{
-    KEY_B5 = 0, // PB5
-    KEY_B4,     // PB4
-    KEY_B3,     // PB3
-    KEY_A15,    // PA15
-    KEY_NUM     // 按键总数，为 4
-} keyindex_e;
-
-// 按键事件类型 (用于返回给 main.c)
-typedef enum
-{
-    KEY_EVENT_NONE = 0,
-    KEY_EVENT_SHORT_PRESS, // 短按事件 (按下并消抖成功)
-    KEY_EVENT_LONG_PRESS,  // 长按事件 (可选)
-} keyevent_e;
 
 
 
-
-
-
-keyevent_e key_scan(keyindex_e *key_index);
 typedef enum
 {
     KEY_NONE = 0,

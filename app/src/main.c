@@ -2,7 +2,7 @@
  * @file    main.c
  * @brief   自动浇水灌溉装置主程序
  * @details 基于STM32F103C8T6标准库的自动浇水灌溉系统
- * 
+ *
  * 功能说明:
  * 1. 显示当前温湿度值和设定阈值
  * 2. 按键调整温湿度报警阈值上下限
@@ -10,7 +10,7 @@
  * 4. 湿度高于上限后自动关闭水泵和蜂鸣器
  * 5. 定时功能，到达设定时间触发浇水
  * 6. WiFi远程调整阈值和定时参数
- * 
+ *
  * 硬件配置:
  * - DHT11: PB1
  * - OLED: PB6(SCL), PB7(SDA)
@@ -21,14 +21,15 @@
  */
 
 #include "main.h"
-#include "app_config.h"
-#include "sensor_manager.h"
 #include "alarm_ctrl.h"
-#include "watering_timer.h"
-#include "key_handler.h"
+#include "app_config.h"
 #include "display.h"
-#include "wifi_cmd.h"
+#include "key_handler.h"
 #include "motor.h"
+#include "sensor_manager.h"
+#include "watering_timer.h"
+#include "wifi_cmd.h"
+
 
 /* 函数声明 */
 void app_init(void);
@@ -38,94 +39,89 @@ static void wifi_init_ap_mode(void);
 /**
  * @brief  主函数
  */
-int main(void)
-{
-    /* 系统初始化 */
-    app_init();
-    
-    print_log("=== Auto Watering System ===\n");
-    print_log("System Init OK!\n");
-    
-    /* 主循环 - 无阻塞式轮询 */
-    while (1)
-    {
-        /* 传感器数据采集（2秒周期） */
-        sensor_poll();
-        
-        /* 按键处理 */
-        key_handler_poll();
-        
-        /* 报警控制（温湿度检测） */
-        alarm_poll();
-        
-        /* 定时浇水处理 */
-        watering_timer_poll();
-        
-        /* WiFi命令处理 */
-        wifi_cmd_poll();
-        
-        /* 显示刷新（200ms周期） */
-        display_poll();
-    }
+int main(void) {
+  /* 系统初始化 */
+  app_init();
+
+  print_log("=== Auto Watering System ===\n");
+  print_log("System Init OK!\n");
+
+  /* 主循环 - 无阻塞式轮询 */
+  while (1) {
+    /* 传感器数据采集（2秒周期） */
+    sensor_poll();
+
+    /* 按键处理 */
+    key_handler_poll();
+
+    /* 报警控制（温湿度检测） */
+    alarm_poll();
+
+    /* 定时浇水处理 */
+    watering_timer_poll();
+
+    /* WiFi命令处理 */
+    wifi_cmd_poll();
+
+    /* 显示刷新（200ms周期） */
+    display_poll();
+  }
 }
 
 /**
  * @brief  WiFi AP模式初始化
  * @note   配置ESP01S为AP模式，开启TCP服务器
  */
-static void wifi_init_ap_mode(void)
-{
-    uint8_t retry = 3;
-    
-    print_log("WiFi AP Mode Init...\n");
-    
-    while (retry--)
-    {
-        if (wifi_cmd_start_server())
-        {
-            print_log("WiFi AP Mode OK!\n");
-            print_log("SSID: %s\n", ESP_AP_SSID);
-            print_log("PASS: %s\n", ESP_AP_PASSWORD);
-            print_log("Server Port: %d\n", ESP_AP_PORT);
-            return;
-        }
-        delay_ms(1000);
+static void wifi_init_ap_mode(void) {
+  uint8_t retry = 3;
+
+  print_log("WiFi AP Mode Init...\n");
+
+  while (retry--) {
+    if (wifi_cmd_start_server()) {
+      print_log("WiFi AP Mode OK!\n");
+      print_log("SSID: %s\n", ESP_AP_SSID);
+      print_log("PASS: %s\n", ESP_AP_PASSWORD);
+      print_log("IP: 192.168.4.1\n");
+      print_log("Server Port: %d\n", ESP_AP_PORT);
+      return;
     }
-    
-    print_log("WiFi AP Mode Init Failed!\n");
+    delay_ms(1000);
+  }
+
+  print_log("WiFi AP Mode Init Failed!\n");
 }
 
 /**
  * @brief  应用初始化
  * @note   初始化所有模块
  */
-void app_init(void)
-{
-    /* BSP层初始化 */
-    systick_init();             /* 系统滴答定时器 */
-    SystemCoreClockUpdate();    /* 更新系统时钟 */
-    SEGGER_RTT_Init();          /* RTT调试 */
-    dwt_init();                 /* DWT延时 */
-    
-    /* 外设初始化 */
-    OLED_Init();                /* OLED显示屏 */
-    uart1_init(115200);         /* 调试串口 */
-    beep_init();                /* 蜂鸣器 */
-    LED13_Init();               /* LED指示灯 */
-    button_init();              /* 按键GPIO */
-    Button_EXTI_Config();       /* 按键外部中断 */
-    
-    /* 应用层模块初始化 */
-    config_init();              /* 系统配置 */
-    sensor_init();              /* 传感器管理 */
-    alarm_init();               /* 报警控制（包含电机初始化） */
-    watering_timer_init();      /* 定时浇水 */
-    key_handler_init();         /* 按键处理 */
-    display_init();             /* 显示模块 */
-    
-    /* WiFi模块初始化 */
-    wifi_cmd_init();            /* WiFi命令处理 */
-    wifi_init_ap_mode();        /* 配置AP模式 */
+void app_init(void) {
+  /* BSP层初始化 */
+  systick_init();          /* 系统滴答定时器 */
+  SystemCoreClockUpdate(); /* 更新系统时钟 */
+  SEGGER_RTT_Init();       /* RTT调试 */
+  dwt_init();              /* DWT延时 */
+
+  /* 外设初始化 */
+  OLED_Init();          /* OLED显示屏 */
+  uart1_init(115200);   /* 调试串口 */
+  beep_init();          /* 蜂鸣器 */
+  LED13_Init();         /* LED指示灯 */
+  button_init();        /* 按键GPIO */
+  Button_EXTI_Config(); /* 按键外部中断 */
+
+  /* 应用层模块初始化 */
+  config_init();         /* 系统配置 */
+  sensor_init();         /* 传感器管理 */
+  alarm_init();          /* 报警控制（包含电机初始化） */
+  watering_timer_init(); /* 定时浇水 */
+  key_handler_init();    /* 按键处理 */
+  display_init();        /* 显示模块 */
+
+  /* WiFi模块初始化 */
+  wifi_cmd_init();     /* WiFi命令处理 */
+  wifi_init_ap_mode(); /* 配置AP模式 */
 }
 
 /**
@@ -133,10 +129,9 @@ void app_init(void)
  * @param  sFormat: 格式化字符串
  * @note   使用SEGGER RTT输出
  */
-void print_log(const char *sFormat, ...)
-{
-    va_list ParamList;
-    va_start(ParamList, sFormat);
-    SEGGER_RTT_vprintf(0, sFormat, &ParamList);
-    va_end(ParamList);
+void print_log(const char *sFormat, ...) {
+  va_list ParamList;
+  va_start(ParamList, sFormat);
+  SEGGER_RTT_vprintf(0, sFormat, &ParamList);
+  va_end(ParamList);
 }
