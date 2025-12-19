@@ -27,14 +27,23 @@
 #include "key_handler.h"
 #include "motor.h"
 #include "sensor_manager.h"
+#include "watchdog.h"
 #include "watering_timer.h"
 #include "wifi_cmd.h"
 
+/* Blinker远程控制模式 - 注释掉此宏则使用AP模式 */
+#define USE_BLINKER_MODE 1
+
+#if USE_BLINKER_MODE
+#include "blinker.h"
+#endif
 
 /* 函数声明 */
 void app_init(void);
 void print_log(const char *sFormat, ...);
+#if !USE_BLINKER_MODE
 static void wifi_init_ap_mode(void);
+#endif
 
 /**
  * @brief  主函数
@@ -44,6 +53,12 @@ int main(void) {
   app_init();
 
   print_log("=== Auto Watering System ===\n");
+
+  /* 检查是否由看门狗复位 */
+  if (watchdog_is_reset_source()) {
+    print_log("WARNING: System reset by watchdog!\n");
+  }
+
   print_log("System Init OK!\n");
 
   /* 主循环 - 无阻塞式轮询 */
@@ -60,11 +75,18 @@ int main(void) {
     /* 定时浇水处理 */
     watering_timer_poll();
 
-    /* WiFi命令处理 */
+    /* WiFi/Blinker命令处理 */
+#if USE_BLINKER_MODE
+    blinker_poll();
+#else
     wifi_cmd_poll();
+#endif
 
     /* 显示刷新（200ms周期） */
     display_poll();
+
+    /* 喂狗 - 防止看门狗复位 */
+    watchdog_feed();
   }
 }
 
@@ -72,6 +94,7 @@ int main(void) {
  * @brief  WiFi AP模式初始化
  * @note   配置ESP01S为AP模式，开启TCP服务器
  */
+#if !USE_BLINKER_MODE
 static void wifi_init_ap_mode(void) {
   uint8_t retry = 3;
 
@@ -91,6 +114,7 @@ static void wifi_init_ap_mode(void) {
 
   print_log("WiFi AP Mode Init Failed!\n");
 }
+#endif
 
 /**
  * @brief  应用初始化
@@ -120,8 +144,16 @@ void app_init(void) {
   display_init();        /* 显示模块 */
 
   /* WiFi模块初始化 */
+#if USE_BLINKER_MODE
+  wifi_cmd_init(); /* WiFi命令处理（ESP01S UART初始化）*/
+  blinker_init();  /* Blinker云平台连接 */
+#else
   wifi_cmd_init();     /* WiFi命令处理 */
   wifi_init_ap_mode(); /* 配置AP模式 */
+#endif
+
+  /* 看门狗初始化（放在最后，确保所有模块初始化完成）*/
+  watchdog_init();
 }
 
 /**
